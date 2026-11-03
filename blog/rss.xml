@@ -4,10 +4,21 @@
         <title>Clematis Explained Blog</title>
         <link>https://grauds.github.io/clematis.doc/blog</link>
         <description>Clematis Explained Blog</description>
-        <lastBuildDate>Wed, 14 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 03 Nov 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[Running Headless Java UI tests on Jenkins]]></title>
+            <link>https://grauds.github.io/clematis.doc/blog/jenkins-headless-java</link>
+            <guid>https://grauds.github.io/clematis.doc/blog/jenkins-headless-java</guid>
+            <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[A new recipe on how to run headless Java on Jenkins,]]></description>
+            <content:encoded><![CDATA[<p>A new <a class="" href="https://grauds.github.io/clematis.doc/docs/recipe-book/jenkins/jenkins_headless_java">recipe</a> on how to run headless Java on Jenkins,
+provided that everything takes place in VM which itself lacks any X libraries, i.e. is truly headless.</p>]]></content:encoded>
+            <category>maintenance</category>
+            <category>jenkins</category>
+        </item>
         <item>
             <title><![CDATA[Installing Nexus and Artifactory Proxies]]></title>
             <link>https://grauds.github.io/clematis.doc/blog/nexus-artifactory</link>
@@ -349,20 +360,6 @@ available in the <a href="https://github.com/grauds/clematis.desktop/tree/master
 <li class="">Firebase Studio Angular Template → <a href="https://goo.gle/firebase-studio-angular-template" target="_blank" rel="noopener noreferrer" class="">goo.gle/firebase-studio-angular-template</a></li>
 </ul>]]></content:encoded>
             <category>angular</category>
-        </item>
-        <item>
-            <title><![CDATA[Deep Learning for Weather API]]></title>
-            <link>https://grauds.github.io/clematis.doc/blog/clematis-weather-api</link>
-            <guid>https://grauds.github.io/clematis.doc/blog/clematis-weather-api</guid>
-            <pubDate>Sun, 14 Sep 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[One of the previously planned features to add to the Clematis Weather API, it is now a new]]></description>
-            <content:encoded><![CDATA[<p>One of the <a class="" href="https://grauds.github.io/clematis.doc/blog/new-ideas-post">previously planned</a> features to add to the Clematis Weather API, it is now a new
-repository on GitHub: <a href="https://github.com/grauds/clematis.weather" target="_blank" rel="noopener noreferrer" class="">https://github.com/grauds/clematis.weather</a>. This is a work in progress,
-the results are yet to be improved, no releases yet, but the basic functionality is there. Used CLIP to match
-a weather image to a weather description.</p>]]></content:encoded>
-            <category>deep learning</category>
-            <category>similarity</category>
-            <category>weather</category>
         </item>
     </channel>
 </rss>
