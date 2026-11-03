@@ -5,13 +5,13 @@ tags:
   - mdc
 ---
 
-# Runtime Management
+# Services Observability
 
 There is a pool of useful diagnostics available for the running Spring applications. 
 
 ## Logback
 
-Logging is being done with the help of [Logback](https://logback.qos.ch/) library. Spring brings in Logback with
+Logging is being done with the help of [Logback](https://logback.qos.ch/) library. Spring brings the Logback in with
 `spring-jcl` which is set up with a `spring-boot-starter-logging` starter,
 and the latter is in turn a dependency for some other Spring Boot starters, for example `spring-boot-starter-web`.
 
@@ -92,7 +92,7 @@ MDC settings, the ability to change configuration on runtime with JMX and for le
 </configuration>
 ````
 
-The configuration of target directory for logs in the file
+The configuration of the target directory for logs in the file
 above depends on `logging.file.path` variable from Spring application properties:
 
 ````yaml title="src/main/resources/application.yml"
@@ -106,9 +106,9 @@ This variable in turn depends on the presence of environment variable `LOG_PATH`
 ### Log Annotations
 
 Lombok helps with logging by providing a number of [annotations](https://projectlombok.org/features/log). The 
-`@Log` annotation, which is used accross Clematis applications, is for `java.util.logging` which can be used with Spring because 
+`@Log` annotation, which is used across Clematis applications, is for `java.util.logging` which can be used with Spring because 
 [`jul-to-slf4j`](https://www.slf4j.org/legacy.html#jul-to-slf4j) bridge is present
-if [Spring Boot with dependencies management](https://docs.spring.io/spring-boot/appendix/dependency-versions/coordinates.html)
+if [Spring Boot with dependency management](https://docs.spring.io/spring-boot/appendix/dependency-versions/coordinates.html)
 is on.
 
 :::tip
@@ -292,7 +292,7 @@ can be turned on in no time if used outside the sandbox.
 curl --output jmxremote_optional-repackaged-5.0.jar "https://repo1.maven.org/maven2/org/glassfish/main/external/jmxremote_optional-repackaged/5.0/jmxremote_optional-repackaged-5.0.jar"
 ````
 2. Install VisualVM for your platform
-3. Add `jmxremote_optional-repackaged-5.0.jar` to VisualVM classpath, for example, for macOS:
+3. Add `jmxremote_optional-repackaged-5.0.jar` to the VisualVM classpath, for example, for macOS:
 ````bash
 mv jmxremote_optional-repackaged-5.0.jar /Applications/VisualVM.app/Contents/Resources/visualvm/platform/lib/
 ````
