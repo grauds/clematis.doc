@@ -27,7 +27,7 @@ directory.
 
 | Class | Kind | Role                                                                                   |
 |---|---|----------------------------------------------------------------------------------------|
-| ObservationFeatures | `record` | The comparable shape of an observation — free-text fields already parsed into numbers. |
+| ObservationFeatures | `record` | The comparable shape of an observation - free-text fields already parsed into numbers. |
 | SimilarityFeature | `enum` | The 13 comparable aspects, each with its own normalisation rule and scale.             |
 | SimilarityWeights | `record` | How much each feature counts. Ships with `PHOTO` and `BALANCED` profiles.              |
 | ObservationSimilarityCalculator) | utility | Combines per-feature differences into one distance in `0..1`.                          |
@@ -82,32 +82,32 @@ For two observations *A* and *B* and a weight profile *w*:
 
 Three properties fall out of this:
 
-* **Bounded.** Every `dᵢ ∈ [0, 1]`, so `D ∈ [0, 1]`.
-* **Gap-tolerant.** Missing features are excluded from both the numerator and the denominator.
-  Two observations that only share temperature and cloud cover are still comparable — they are just
+* Every `dᵢ ∈ [0, 1]`, so `D ∈ [0, 1]`.
+* Missing features are excluded from both the numerator and the denominator.
+  Two observations that only share temperature and cloud cover are still comparable - they are just
   compared on less evidence.
-* **Undefined, not zero, when nothing overlaps.** If `K` is empty, `between` returns `null` rather
+* If `K` is empty, `between` returns `null` rather
   than `0.0`. Callers must handle that; for example, `ObservationVPTree` maps it to `Double.MAX_VALUE`.
 
 ### Per-Feature Normalisation
 
-Each feature converts a difference in real units into `0..1` using a **scale constant** — the gap at
+Each feature converts a difference in real units into `0..1` using a **scale constant** - the gap at
 which the feature is considered fully different. Beyond the scale the value is clamped, so a single
 extreme outlier is not considered.
 
 Three rules are used, depending on the feature's unit:
 
-**Linear** — `clamp(|a − b| / scale)`
+**Linear** - `clamp(|a − b| / scale)`
 
 Plain absolute difference. Used where a degree is a degree wherever you are on the axis.
 
-**Compressed** — `clamp(|√a − √b| / √scale)`
+**Compressed** - `clamp(|√a − √b| / √scale)`
 
 Square-root scale, so steps away from zero weigh more than steps taken further out. Dry against
 barely-wet, or bare ground against a first covering of snow is the interesting step; heavy against
 heavier is not.
 
-**Circular** — `clamp(min(δ, period − δ) / scale)` where `δ = |a − b| mod period`
+**Circular** - `clamp(min(δ, period − δ) / scale)` where `δ = |a − b| mod period`
 
 Compares two points on a cycle the short way round: 350° and 10° are 20° apart, not 340°, and
 31 December sits next to 1 January.
@@ -117,7 +117,7 @@ Compares two points on a cycle the short way round: 350° and 10° are 20° apar
 | Feature | Source field(s) | Unit | Rule | Scale | Reading of the scale |
 |---|-----------------|---|---|---|---|
 | `TEMPERATURE` | `T`             | °C | linear | 12.0 | 12 °C apart is a different kind of day |
-| `DEW_POINT_SPREAD` | `T − Td`        | °C | linear | 6.0 | how far the air is from saturation — haze, softness of the light |
+| `DEW_POINT_SPREAD` | `T − Td`        | °C | linear | 6.0 | how far the air is from saturation - haze, softness of the light |
 | `HUMIDITY` | `U`             | % | linear | 25.0 | |
 | `PRESSURE` | `P`             | mmHg | linear | 12.0 | |
 | `CLOUD_COVER` | `N`             | fraction `0..1` | linear | 0.5 | half the sky is a full difference |
@@ -126,7 +126,7 @@ Compares two points on a cycle the short way round: 350° and 10° are 20° apar
 | `VISIBILITY` | `VV`            | km | compressed | 10.0 | fog vs light haze matters far more than clear vs very clear |
 | `PRECIPITATION` | `RRR`           | mm | compressed | 5.0 | |
 | `SNOW_DEPTH` | `sss`           | cm | compressed | 15.0 | |
-| `PHENOMENON` | `WW`            | — | `WeatherPhenomenon.distance` | — | see below |
+| `PHENOMENON` | `WW`            | - | `WeatherPhenomenon.distance` | - | see below |
 | `DAY_OF_YEAR` | `key.date`      | days | circular (366) | 30.0 | a month apart is a different season |
 | `HOUR_OF_DAY` | `key.date`      | hours | circular (24) | 3.0 | three hours changes the light completely |
 
@@ -134,7 +134,7 @@ Compares two points on a cycle the short way round: 350° and 10° are 20° apar
 ## Weight Profiles
 
 `SimilarityWeights` is a `Map<SimilarityFeature, Double>`. A weight of `0` (or an absent key) drops
-the feature entirely — the calculator skips it before it is even evaluated. Weights need not sum to
+the feature entirely - the calculator skips it before it is even evaluated. Weights need not sum to
 anything in particular, because the denominator is whatever weight was actually used.
 
 ### `SimilarityWeights.PHOTO`
@@ -188,10 +188,10 @@ SimilarityWeights thermal = new SimilarityWeights(Map.of(
 The rp5.ru archive stores several fields as English prose rather than codes. Three helpers turn that
 prose into numbers.
 
-### `CloudAmount` — The `N` And `Nh` Fields
+### `CloudAmount` - The `N` And `Nh` Fields
 
 The vocabulary is shared by total cloud cover (`N`) and low cloud amount (`Nh`). Rather than
-listing the exact strings — which vary in spacing and use two different dash characters — any
+listing the exact strings - which vary in spacing and use two different dash characters - any
 value carrying digits is resolved by averaging every percentage found in the text, then clamping
 to `1.0`.
 
@@ -211,7 +211,7 @@ than by cloud. Visually, that is nothing like an overcast sky, even though both 
 The method is available for callers that care; `fraction` itself collapses both to `1.0`, and the
 visibility and phenomenon features are what actually separate them in the score.
 
-### `WeatherPhenomenon` — The `WW` Field
+### `WeatherPhenomenon` - The `WW` Field
 
 `WW` is free prose describing what the observer saw, e.g. `"Continuous fall of snowflakes, slight at
 time of observation. "` or `"Shower(s) of hail, or of rain and hail. "`. There are a couple of hundreds of
@@ -220,8 +220,8 @@ prose is classified onto five independent axes:
 
 | Axis | Type | Values |
 |---|---|---|
-| `precipitation` | enum | `NONE, DRIZZLE, RAIN, RAIN_AND_SNOW, SNOW, HAIL` — ordered liquid → solid, so neighbouring constants describe visually similar weather |
-| `obscuration` | enum | `NONE, HAZE, MIST, FOG` — ordered by how much visibility was lost |
+| `precipitation` | enum | `NONE, DRIZZLE, RAIN, RAIN_AND_SNOW, SNOW, HAIL` - ordered liquid → solid, so neighbouring constants describe visually similar weather |
+| `obscuration` | enum | `NONE, HAZE, MIST, FOG` - ordered by how much visibility was lost |
 | `intensity` | enum | `UNKNOWN, SLIGHT, MODERATE, HEAVY` |
 | `thunderstorm` | boolean | `"thunderstorm"` or `"lightning"` present |
 | `shower` | boolean | `"shower"` present |
@@ -229,9 +229,9 @@ prose is classified onto five independent axes:
 Two normalizations run before classification:
 
 * A trailing measurement clause (`"Diameter of glaze deposit is 3 mm."`, `"Maximum diameter of
-  hailstones is 3 mm."`) is truncated — it describes a deposit, not the weather, and the stray
+  hailstones is 3 mm."`) is truncated - it describes a deposit, not the weather, and the stray
   "hailstones" would otherwise be read as a hail report.
-* `"(with or without fog)"` is removed — `"snow grains (with or without fog)"` is not a fog report.
+* `"(with or without fog)"` is removed - `"snow grains (with or without fog)"` is not a fog report.
 
 `distance` combines the axes with fixed shares:
 
@@ -241,20 +241,20 @@ Two normalizations run before classification:
 
 Within the ordered enums the distance is `|ordinal(a) − ordinal(b)| / span`, with two special cases:
 
-* **Precipitation `NONE` against anything** is `1.0`, not a small ordinal step — dry weather against
+* **Precipitation `NONE` against anything** is `1.0`, not a small ordinal step - dry weather against
   any precipitation is as different as that axis gets.
 * **Intensity `UNKNOWN` on either side** yields `null`, and its 0.15 share is redistributed by
   dividing the remaining total by `0.85`. Plenty of reports name no intensity at all, and `UNKNOWN`
   keeps that distinct from a genuinely slight one.
 
-### `WindDirections` — The `DD` Field
+### `WindDirections` - The `DD` Field
 
 The sixteen points of the compass are mapped to bearings at 22.5° intervals (`NORTH` → 0.0,
 `NORTH_NORTHEAST` → 22.5, … `NORTH_NORTHWEST` → 337.5). Everything else returns `null`:
 
 * `NO_WIND` and `VARIABLE_WIND` have no angle by definition;
-* the four values naming two opposing quadrants at once — `EAST_NORTHWEST`, `EAST_SOUTHWEST`,
-  `WEST_NORTHEAST`, `WEST_SOUTHEAST` — are not points of the compass and are treated as "direction
+* the four values naming two opposing quadrants at once - `EAST_NORTHWEST`, `EAST_SOUTHWEST`,
+  `WEST_NORTHEAST`, `WEST_SOUTHEAST` - are not points of the compass and are treated as "direction
   not comparable" rather than guessed at.
 
 A `null` bearing simply drops `WIND_BEARING` from that comparison.
@@ -291,7 +291,7 @@ List<Observation> similar = tree.findNearest(target, 10, 0.35);
 A bounded max-heap of size `k` holds the best candidates found so far. At each node the target's
 distance to the vantage point is measured, and the candidate is admitted if it beats the current worst
 (and is within `maxDistance`). The search radius `bound` is `maxDistance` while the heap is not
-yet full, and the heap's worst distance once it is — so it tightens as better candidates arrive.
+yet full, and the heap's worst distance once it is - so it tightens as better candidates arrive.
 
 Subtrees are then visited only if they can still contain something closer than `bound`:
 
@@ -306,12 +306,12 @@ from most similar to least similar.
 
 :::info
 * **The distance is not a strict metric.** Clamping and the missing-feature renormalisation mean the
-  triangle inequality does not hold in general — two observations with disjoint gaps can be scored on
+  triangle inequality does not hold in general - two observations with disjoint gaps can be scored on
   entirely different feature sets. VP-tree pruning assumes a metric, so results are best treated as a
   high-quality approximation rather than a guaranteed exact k-NN. For a small candidate set, or when
   exactness matters, call `ObservationSimilarityCalculator.between` directly over the candidates.
 * **The weight profile is fixed to `PHOTO`.** `getDistance` hardcodes it, and the tree's geometry
-  depends on it — an index built for one profile cannot be reused for another.
+  depends on it - an index built for one profile cannot be reused for another.
 * **Incomparable pairs cost pruning power.** When `between` returns `null` (no overlapping features),
   the tree substitutes `Double.MAX_VALUE`. That is correct in the sense of "as far as possible", but
   such rows skew the median split and end up in the far subtree.
@@ -329,7 +329,7 @@ from most similar to least similar.
 
 Two spring observations, scored with `PHOTO`:
 
-| | A — 12 Apr 2021, 09:00 | B — 20 Apr 2021, 12:00 |
+| | A - 12 Apr 2021, 09:00 | B - 20 Apr 2021, 12:00 |
 |---|---|---|
 | `T` / `Td` | 8.0 / 2.0 °C | 11.0 / 1.0 °C |
 | `U` | 65 % | 50 % |
@@ -344,7 +344,7 @@ Two spring observations, scored with `PHOTO`:
 | Feature | dᵢ | working | wᵢ | wᵢ·dᵢ |
 |---|---:|---|---:|---:|
 | `DAY_OF_YEAR` | 0.267 | `min(8, 358) / 30` | 3.0 | 0.800 |
-| `SNOW_DEPTH` | *null* | missing on both sides — **skipped** | — | — |
+| `SNOW_DEPTH` | *null* | missing on both sides - **skipped** | - | - |
 | `CLOUD_COVER` | 0.500 | `|0.75 − 1.00| / 0.5` | 2.5 | 1.250 |
 | `PHENOMENON` | 0.588 | `(0.50·1 + 0.25·0 + 0.10·0) / 0.85` | 2.0 | 1.176 |
 | `HOUR_OF_DAY` | 1.000 | `min(3, 21) / 3` | 2.0 | 2.000 |
@@ -363,12 +363,12 @@ D(A, B) = 7.577 / 15.0 = 0.505
 ```
 
 Note the denominator: `17.5 − 2.5 = 15.0`, because `SNOW_DEPTH` never produced a value. Note also
-that `HOUR_OF_DAY` saturated — three hours is already a full difference on that axis, and at weight
+that `HOUR_OF_DAY` saturated - three hours is already a full difference on that axis, and at weight
 2.0 it contributes more than a quarter of the raw total on its own. In a photograph-matching context
 that is the intent: 09:00 light and 12:00 light are not interchangeable.
 
 Interpreting the result: roughly `< 0.15` is "the same kind of moment", `0.15–0.35` is a plausible
-substitute, and `> 0.5` — as here — is a visibly different day.
+substitute, and `> 0.5` - as here - is a visibly different day.
 
 ## Usage Examples
 
@@ -377,7 +377,7 @@ substitute, and `> 0.5` — as here — is a visibly different day.
 ```java
 Double distance = ObservationSimilarityCalculator.between(first, second, SimilarityWeights.PHOTO);
 if (distance == null) {
-    // no overlapping features — the two rows are not comparable at all
+    // no overlapping features - the two rows are not comparable at all
 } else if (distance < 0.2) {
     // close enough to stand in for one another
 }

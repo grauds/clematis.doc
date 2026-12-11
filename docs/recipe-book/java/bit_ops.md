@@ -64,9 +64,9 @@ a ^= b;
 
 ## Masks
 
-   0xFF — lowest 8 bits
-   0xFFFF — lowest 16 bits
-   0xFFFFFFFF — all 32 bits (int)
+   0xFF - lowest 8 bits
+   0xFFFF - lowest 16 bits
+   0xFFFFFFFF - all 32 bits (int)
 
 Extract an 8-bit value:
 ```java

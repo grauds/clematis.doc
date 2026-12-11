@@ -74,12 +74,12 @@ static int[] minInWindow(int[] a, int k) {
             int number = a[r];
             
             // Remove all indices from the top whose corresponding values
-            // are greater than the current number — they can never be a minimum again            
+            // are greater than the current number - they can never be a minimum again            
             while (!stack.isEmpty() && a[stack.peek()] > number) {
                 stack.pop();
             }
             
-            // Push current index — since all bigger ones were removed,
+            // Push current index - since all bigger ones were removed,
             // elements in stack are now in non-decreasing order (by value)
             stack.push(r);
             

@@ -21,7 +21,7 @@ for (int i = 0; i < n; i++) {
     dp[i][0] = i; // i - to make the first i characters of S into an empty string, delete i characters.
 }
 for (int j = 0; j < m; j++) {
-    dp[0][j] = j; // j — to get the first j characters of T from an empty string, insert j characters.
+    dp[0][j] = j; // j - to get the first j characters of T from an empty string, insert j characters.
 }
 
 /*
