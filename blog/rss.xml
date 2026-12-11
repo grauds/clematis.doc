@@ -4,10 +4,33 @@
         <title>Clematis Explained Blog</title>
         <link>https://grauds.github.io/clematis.doc/blog</link>
         <description>Clematis Explained Blog</description>
-        <lastBuildDate>Tue, 03 Nov 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[Money Tracker API migration to Spring Boot 4]]></title>
+            <link>https://grauds.github.io/clematis.doc/blog/jaybird-5</link>
+            <guid>https://grauds.github.io/clematis.doc/blog/jaybird-5</guid>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[The Firebird 2.5 database has been introduced on the 4th of October 2010,]]></description>
+            <content:encoded><![CDATA[<p>The Firebird 2.5 database has been introduced on the 4th of October 2010,
+officially reached its end of life on the 24th of July 2019. The Windows desktop
+<a href="https://www.dominsoft.ru/download.php" target="_blank" rel="noopener noreferrer" class="">Money Tracker application</a>
+has the last version shipped on 13th of June 2018, including embedded Firebird 2.5.
+So to continue using the desktop application we need to keep the database version.</p>
+<p>On the server side, the server application has been sticking to the latest Spring Boot 2 and
+Jaybird 4 for quite a long time for that reason. However, to make the maintenance easier and
+to reuse code from the over server applications, upgraded to the latest Spring Boot 4, we need to move on.</p>
+<p>Luckily, we have <a href="https://firebirdsql.org/en/jdbc-driver/#jaybird5" target="_blank" rel="noopener noreferrer" class="">Jaybird 5 LTS</a>, the last major
+release of Jaybird supporting Firebird 2.5 and the latest Java/Spring Boot stack.</p>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>info</div><div class="admonitionContent_BuS1"><p>As the documentation says, future maintenance releases of Jaybird 5 may stop
+expanding Java support to include newly released Java versions. So in the future,
+the desktop application should also be retired.</p></div></div>
+<p>The migration PR <a href="https://github.com/grauds/money.tracker.api/pull/7" target="_blank" rel="noopener noreferrer" class="">link</a>.</p>]]></content:encoded>
+            <category>maintenance</category>
+            <category>money-tracker</category>
+        </item>
         <item>
             <title><![CDATA[Running Headless Java UI tests on Jenkins]]></title>
             <link>https://grauds.github.io/clematis.doc/blog/jenkins-headless-java</link>
@@ -343,23 +366,6 @@ refactored, for example, to remove the lengthy Desktop class and break down
 its functionality into smaller classes, organized in a more Java Swing way. More details are
 available in the <a href="https://github.com/grauds/clematis.desktop/tree/master/modules/ui" target="_blank" rel="noopener noreferrer" class="">README</a>.</p>]]></content:encoded>
             <category>desktop</category>
-        </item>
-        <item>
-            <title><![CDATA[Some Links from Google Angular Event Tonight]]></title>
-            <link>https://grauds.github.io/clematis.doc/blog/angular-event-links</link>
-            <guid>https://grauds.github.io/clematis.doc/blog/angular-event-links</guid>
-            <pubDate>Tue, 16 Sep 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[Leaving the links here to come back later:]]></description>
-            <content:encoded><![CDATA[<p>Leaving the links here to come back later:</p>
-<ul>
-<li class="">Web Codegen Scorer →  <a href="https://goo.gle/web-codegen-scorer" target="_blank" rel="noopener noreferrer" class="">goo.gle/web-codegen-scorer</a></li>
-<li class="">Web Codegen Scorer Blog →  <a href="https://goo.gle/meet-web-codegen-scorer-blog" target="_blank" rel="noopener noreferrer" class="">goo.gle/meet-web-codegen-scorer-blog</a></li>
-<li class="">Angular AI Tutor →  <a href="https://goo.gle/ng-ai-tutor" target="_blank" rel="noopener noreferrer" class="">goo.gle/ng-ai-tutor</a></li>
-<li class="">Gemini CLI →  <a href="https://goo.gle/try-gemini-cli" target="_blank" rel="noopener noreferrer" class="">goo.gle/try-gemini-cli</a></li>
-<li class="">Angular.dev MCP Server  →  <a href="https://goo.gle/angular-mcp-server" target="_blank" rel="noopener noreferrer" class="">goo.gle/angular-mcp-server</a></li>
-<li class="">Firebase Studio Angular Template → <a href="https://goo.gle/firebase-studio-angular-template" target="_blank" rel="noopener noreferrer" class="">goo.gle/firebase-studio-angular-template</a></li>
-</ul>]]></content:encoded>
-            <category>angular</category>
         </item>
     </channel>
 </rss>
