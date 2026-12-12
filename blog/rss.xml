@@ -13,9 +13,8 @@
             <link>https://grauds.github.io/clematis.doc/blog/proxmox-backup-scripts</link>
             <guid>https://grauds.github.io/clematis.doc/blog/proxmox-backup-scripts</guid>
             <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-            <description><![CDATA[Proxmox VE Chunked Backups (30 GB) to SMB / Yandex Disk]]></description>
-            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="proxmox-ve-chunked-backups-30-gb-to-smb--yandex-disk">Proxmox VE Chunked Backups (30 GB) to SMB / Yandex Disk<a href="https://grauds.github.io/clematis.doc/blog/proxmox-backup-scripts#proxmox-ve-chunked-backups-30-gb-to-smb--yandex-disk" class="hash-link" aria-label="Direct link to Proxmox VE Chunked Backups (30 GB) to SMB / Yandex Disk" title="Direct link to Proxmox VE Chunked Backups (30 GB) to SMB / Yandex Disk" translate="no">​</a></h2>
-<p>Here is a setup which creates local backups in Proxmox VE, splits archives larger than 30 GB into chunks via
+            <description><![CDATA[Here is a setup which creates local backups in Proxmox VE, splits archives larger than 30 GB into chunks via]]></description>
+            <content:encoded><![CDATA[<p>Here is a setup which creates local backups in Proxmox VE, splits archives larger than 30 GB into chunks via
 <code>rclone chunker</code>, moves them to an SMB share (<code>//192.168.1.121/Backup</code>) synced with Yandex Disk,
 deletes local copies, and purges backups older than 30 days.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="install-dependencies">Install Dependencies<a href="https://grauds.github.io/clematis.doc/blog/proxmox-backup-scripts#install-dependencies" class="hash-link" aria-label="Direct link to Install Dependencies" title="Direct link to Install Dependencies" translate="no">​</a></h3>
