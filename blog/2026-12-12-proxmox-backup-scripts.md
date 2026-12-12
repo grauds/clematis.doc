@@ -5,8 +5,6 @@ date: 2026-12-12
 authors: [anton]
 tags: [proxmox, maintenance]
 ---
-## Proxmox VE Chunked Backups (30 GB) to SMB / Yandex Disk
-
 Here is a setup which creates local backups in Proxmox VE, splits archives larger than 30 GB into chunks via 
 `rclone chunker`, moves them to an SMB share (`//192.168.1.121/Backup`) synced with Yandex Disk, 
 deletes local copies, and purges backups older than 30 days.
