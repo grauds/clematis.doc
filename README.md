@@ -1,6 +1,6 @@
-# Clematis Explained
+# Clematis Documentation
 
-Documentation, Recipe Book and Blog for the Clematis ecosystem.
+Documentation, Recipe Book and Blog for Clematis web projects.
 
 ## Contents
 
