@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # Releases
 
-A list of latest releaseas and packages for Clematis projects:
+A list of latest releases and packages for Clematis projects:
 
 | Module Name | Version | Release | Package Links |
 | :--- | :--- | :--- | :--- |

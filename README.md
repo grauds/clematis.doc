@@ -1,41 +1,40 @@
-# Website
+# Clematis Explained
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Documentation, Recipe Book and Blog for the Clematis ecosystem.
 
-### Installation
+## Contents
 
-```
-$ yarn
-```
+This repository hosts the documentation for Clematis projects technology stacks, architectural decisions, resolved engineering problems, and release information across multiple applications.
 
-### Local Development
+### Documentation (`docs/`)
 
-```
-$ yarn start
-```
+- **Web Applications** - Tech stack and architecture overview for Clematis Money Tracker, Clematis Storage, Clematis Weather, Clematis Cosmic, and Pomodoro.
+- **Web Applications Security** - Security-related topics including Keycloak integration, HTTPS configuration, and decommissioning strategies.
+- **Recipe Book** - A collection of resolved engineering tasks, tips, and best practices across Java, Angular, React, Jenkins, Gradle, and other technologies used in the projects.
+- **Releases** - Latest versioned packages for Clematis modules with dependency configuration examples (Maven / Gradle).
+- **Weather Observations Similarity** - Technical deep-dive into the similarity scoring system used by Clematis Weather API for matching historical weather observations.
+- **Intro / Outro** - Project disclaimer and an essay on the fullstack developer role.
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+### Blog (`blog/`)
 
-### Build
+Articles about project milestones, technology upgrades, infrastructure changes, and engineering insights - from Gradle migrations and Keycloak decommissioning to Jenkins updates and storage API releases.
 
-```
-$ yarn build
-```
+### SDD Harness (`sdd-harness/`)
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+A tool for generating and validating Software Design Description (SDD) artifacts. Includes a backend service, Angular and React frontend templates, and shared utilities for structured documentation generation.
 
-### Deployment
+## Projects Referenced
 
-Using SSH:
+| Category | Projects |
+|---|---|
+| **Spring RESTful APIs** | Storage API, Weather API, Money Tracker API |
+| **Web Applications** | Money Tracker UI |
+| **Java Desktop** | Clematis Desktop (Java Workspace), Math Parser, SKOS Parser |
+| **Java Desktop Plugins** | Code Editor Plugin, Visual XML Editor Plugin |
+| **Other** | Pomodoro, Commons Spring Library, Kiwi Library |
 
-```
-$ USE_SSH=true yarn deploy
-```
+Full repository links are available in the site's footer.
 
-Not using SSH:
+## License
 
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+This documentation site and its contents are © 2025–2026 Anton & Clematis.

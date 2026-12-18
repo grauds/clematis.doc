@@ -96,7 +96,7 @@ curl --location 'http://[__keycloak_server__]:[__port__]/auth/realms/clematis/pr
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'grant_type=password' \
 --data-urlencode 'client_id=clematis-money-tracker-ui' \
---data-urlencode 'client_secret=p6BgCWlV1sqZbor8e4S6BceQSsaGICfr' \
+--data-urlencode 'client_secret=[real_client_secret]' \
 --data-urlencode 'username=[__username__]' \
 --data-urlencode 'password=[__password__]'
 ````

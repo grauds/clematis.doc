@@ -124,9 +124,7 @@ Spring tests are required to test the application in a server environment.
 The tests are configured with another Spring Boot starter:
 ````gradle title="build.gradle"
 dependencies {
-    testImplementation ('org.springframework.boot:spring-boot-starter-test') {
-        exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
-    }
+    testImplementation ('org.springframework.boot:spring-boot-starter-test')
 }
 ````
 The junit-vintage engine can be safely excluded from the project dependencies
@@ -318,7 +316,7 @@ dependencies {
     intTestAnnotationProcessor 'org.projectlombok:lombok:1.18.34'
 
     intTestImplementation 'io.rest-assured:rest-assured'
-    intTestImplementation 'org.junit.jupiter:junit-jupiter:5.7.1'
+    intTestImplementation 'org.junit.jupiter:junit-jupiter:5.9.1'
     intTestRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
@@ -343,7 +341,7 @@ public class ApplicationIntegrationTest {
     static final Network SHARED_NETWORK = Network.newNetwork();
     @Container
     private static final GenericContainer<?> CONTAINER;
-    private static final DockerImageName MYSQL_IMAGE = DockerImageName.parse("mysql:8.0.36");
+    private static final DockerImageName MYSQL_IMAGE = DockerImageName.parse("mysql:8.4");
     @Container
     private static final MySQLContainer<?> MYSQL_CONTAINER;
 }

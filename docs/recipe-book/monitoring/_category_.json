@@ -1,6 +1,6 @@
 {
   "label": "Monitoring",
   "link": {
-    "description": "Zabbix, Grafana"
+    "description": "Zabbix, Grafana, Micrometer, Prometheus"
   }
 }
