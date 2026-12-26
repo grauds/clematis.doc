@@ -34,7 +34,3 @@ A tool for generating and validating Software Design Description (SDD) artifacts
 | **Other** | Pomodoro, Commons Spring Library, Kiwi Library |
 
 Full repository links are available in the site's footer.
-
-## License
-
-This documentation site and its contents are © 2025–2026 Anton & Clematis.

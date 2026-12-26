@@ -283,8 +283,9 @@ Repo: https://github.com/grauds/clematis.desktop.sed
   <version>1.0.1</version>
 </dependency>
 ```
-Repo: https://github.com/grauds/clematis.desktop.xed
 ### Visual XML Editor Plugin for Clematis Java Workspace
+
+Repo: https://github.com/grauds/clematis.desktop.xed
 
 ```xml
 <dependency>

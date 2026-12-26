@@ -65,7 +65,6 @@ COPY .babelrc eslint.config.mjs decorate-angular-cli.js \
      package.json package-lock.json tsconfig.base.json ./
 
 ARG NPM_REGISTRY=https://registry.npmjs.org/
-ENV NPM_CONFIG_REGISTRY="${NPM_REGISTRY}"
 
 RUN npm ci  --no-audit --no-fund
 ```
@@ -134,7 +133,7 @@ services:
       JF_SHARED_DATABASE_URL: jdbc:postgresql://postgres:5432/artifactory
       JF_SHARED_DATABASE_USERNAME: artifactory
       JF_SHARED_DATABASE_PASSWORD: password
-      JF_SHARED_SECURITY_MASTERKEY: 5b54a897974e51c087826ba34ae22350
+      JF_SHARED_SECURITY_MASTERKEY: real_master_key
       JF_JFCONNECT_ENABLED: "false"
       JF_SHARED_NODE_IP: "192.168.1.174"
     volumes:
